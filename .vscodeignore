@@ -1,0 +1,13 @@
+test/**
+docs/**
+.vscode/**
+node_modules/**
+src/cli.js
+src/server.js
+src/auth.js
+src/limits.js
+usage.json
+.env
+*.tmp
+eval/**
+*.vsix

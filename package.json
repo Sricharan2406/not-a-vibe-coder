@@ -1,0 +1,122 @@
+{
+  "name": "not-a-vibe-coder",
+  "version": "0.1.0",
+  "description": "Learn what your agent just built: short lessons, quizzes and a summary for your boss.",
+  "main": "./extension/extension.cjs",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "cards": "node src/cli.js",
+    "server": "node src/server.js"
+  },
+  "keywords": [
+    "learning",
+    "quiz",
+    "ai",
+    "agent",
+    "vibe coding"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  },
+  "displayName": "Not a Vibe Coder",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Runs git in your project."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "notAVibeCoder.make",
+        "title": "Teach me my changes",
+        "category": "Not a Vibe Coder",
+        "icon": "$(add)"
+      },
+      {
+        "command": "notAVibeCoder.setKey",
+        "title": "Set my Groq key",
+        "category": "Not a Vibe Coder"
+      },
+      {
+        "command": "notAVibeCoder.showLog",
+        "title": "Show what was sent",
+        "category": "Not a Vibe Coder"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "notAVibeCoder",
+          "title": "Not a Vibe Coder",
+          "icon": "extension/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "notAVibeCoder": [
+        {
+          "id": "notAVibeCoder.view",
+          "name": "Cards",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "notAVibeCoder.make",
+          "when": "view == notAVibeCoder.view",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Not a Vibe Coder",
+      "properties": {
+        "notAVibeCoder.aiSource": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "groq",
+            "copilot",
+            "server"
+          ],
+          "default": "auto",
+          "scope": "machine",
+          "description": "Which AI writes lessons. \"auto\" uses your Groq key, then GitHub Copilot, then the shared server."
+        },
+        "notAVibeCoder.serverUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Address of a shared lesson server, if you use one."
+        }
+      }
+    }
+  },
+  "categories": [
+    "Education"
+  ],
+  "icon": "extension/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sricharan2406/not-a-vibe-coder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sricharan2406/not-a-vibe-coder/issues"
+  },
+  "preview": true
+}

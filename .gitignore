@@ -1,0 +1,8 @@
+node_modules/
+usage.json
+*.tmp
+.env
+*.vsix
+# local only: my own drafts and test questions
+docs/launch-posts.md
+eval/
