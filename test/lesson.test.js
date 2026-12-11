@@ -76,6 +76,13 @@ test('a reported question is no longer shown', () => {
   assert.ok(!panelHtml([lesson], { xp: 0, streak: 0, lastDay: '', answers: {} }, 'N').includes('bad one'));
 });
 
+test('backticks become code without letting HTML through', () => {
+  const lesson = { id: '1', files: [], ...draft, whatItIs: 'uses `<img>` safely', questions: [] };
+  const html = panelHtml([lesson], { xp: 0, streak: 0, lastDay: '', answers: {} }, 'N');
+  assert.ok(html.includes('uses <code>&#60;img&#62;</code> safely'));
+  assert.ok(!html.includes('<img>'));
+});
+
 test('XP is given once, and the streak counts days', () => {
   const lesson = { id: '1', questions: [question('advanced', 'a'), question('beginner', 'b')] };
   const monday = new Date(2026, 11, 7, 12);

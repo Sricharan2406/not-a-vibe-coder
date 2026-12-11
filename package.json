@@ -69,7 +69,7 @@
       "notAVibeCoder": [
         {
           "id": "notAVibeCoder.view",
-          "name": "Cards",
+          "name": "Lessons",
           "type": "webview"
         }
       ]

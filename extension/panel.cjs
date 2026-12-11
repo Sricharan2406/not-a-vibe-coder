@@ -6,6 +6,9 @@ const XP = { beginner: 10, intermediate: 20, advanced: 30 };
 const escape = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// Escaped first, so the only tags added are the <code> ones.
+const rich = (value) => escape(value).replace(/`([^`]+)`/g, '<code>$1</code>');
+
 const day = (date) => date.toLocaleDateString('en-CA'); // local date as YYYY-MM-DD
 
 /** Records an answer once. Returns the new stats. */
@@ -38,13 +41,13 @@ function questionHtml(lesson, question, index, stats) {
   const done = chosen !== undefined;
   const options = question.options.map((option, i) => {
     const mark = !done ? '' : i === question.correct ? ' right' : i === chosen ? ' wrong' : '';
-    return `<button class="option${mark}" data-act="choose" data-choice="${i}"${done ? ' disabled' : ''}>${escape(option)}</button>`;
+    return `<button class="option${mark}" data-act="choose" data-choice="${i}"${done ? ' disabled' : ''}>${rich(option)}</button>`;
   });
   return `<div class="question" data-level="${escape(question.level)}" data-index="${index}" data-correct="${Number(question.correct)}">
-<p><b>${escape(question.question)}</b> <small>+${XP[question.level]} XP</small></p>
+<p><b>${rich(question.question)}</b> <small>+${XP[question.level]} XP</small></p>
 ${question.checked === false ? '<p class="warn">Not double-checked.</p>' : ''}
 ${options.join('\n')}
-<p class="why"${done ? '' : ' hidden'}>${escape(question.why)}</p>
+<p class="why"${done ? '' : ' hidden'}>${rich(question.why)}</p>
 <button class="report" data-act="report">Report wrong answer</button>
 </div>`;
 }
@@ -53,19 +56,20 @@ function lessonHtml(lesson, stats) {
   const steps = lesson.walkthrough.map((s, i) => `<div class="step"${i ? ' hidden' : ''}>
 <small>Step ${i + 1} of ${lesson.walkthrough.length}</small>
 <pre>${escape(s.code)}</pre>
-<p>${escape(s.explanation)}</p>
+<p>${rich(s.explanation)}</p>
 </div>`);
   return `<section data-lesson="${escape(lesson.id)}">
-<h2>${escape(lesson.title)}</h2>
+<h2>${rich(lesson.title)}</h2>
 <small>${escape(lesson.files.join(', '))}</small>
 <h4>What is this?</h4>
-<p>${escape(lesson.whatItIs)}</p>
+<p>${rich(lesson.whatItIs)}</p>
 ${steps.length ? `<h4>Walk through the code</h4>
 <div class="walk">${steps.join('\n')}
 <div class="row"><button data-act="back">Back</button><button data-act="next">Next</button></div></div>` : ''}
 <h4>Quiz</h4>
 ${lesson.questions.map((q, i) => questionHtml(lesson, q, i, stats)).join('\n') || '<p>No question passed the check this time.</p>'}
-${lesson.boss ? `<div class="boss"><h4>Tell your boss</h4><p>${escape(lesson.boss)}</p><button data-act="copy">Copy</button></div>` : ''}
+${lesson.questions.length ? '<p class="empty" hidden>No question left at this level.</p>' : ''}
+${lesson.boss ? `<div class="boss"><h4>Tell your boss</h4><p>${rich(lesson.boss)}</p><button data-act="copy">Copy</button></div>` : ''}
 </section>`;
 }
 
@@ -100,6 +104,7 @@ const vscode = acquireVsCodeApi();
 let level = (vscode.getState() || {}).level || 'beginner';
 function showLevel() {
   for (const q of document.querySelectorAll('.question')) q.hidden = q.dataset.level !== level;
+  for (const note of document.querySelectorAll('.empty')) note.hidden = !!note.closest('section').querySelector('.question[data-level="' + level + '"]');
   for (const b of document.querySelectorAll('[data-act=level]')) b.classList.toggle('on', b.dataset.level === level);
 }
 showLevel();
@@ -135,6 +140,7 @@ document.addEventListener('click', (event) => {
     const question = button.closest('.question');
     vscode.postMessage({ type: 'report', lesson: section.dataset.lesson, index: Number(question.dataset.index) });
     question.remove();
+    showLevel();
   } else if (act === 'copy') {
     vscode.postMessage({ type: 'copy', lesson: section.dataset.lesson });
     button.textContent = 'Copied';
