@@ -10,6 +10,10 @@ Your coding agent writes the code. This VS Code extension turns your uncommitted
 - **Tell your boss:** two sentences for your standup.
 - **XP and streaks.**
 
+![A lesson in the side panel: explanation, code walkthrough and a quiz](docs/screenshot.png)
+
+**Install:** [Not a Vibe Coder on the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=NotaVibeCoder.not-a-vibe-coder), or search "Not a Vibe Coder" in the Extensions view. This is an early preview.
+
 > Lessons are written by AI and **can be wrong**, including quiz answers. Check anything important.
 
 ## Get started
@@ -53,6 +57,8 @@ Host it behind HTTPS, run one copy only, use your host's rate limiting, and set 
     npm test
 
 Press F5 in VS Code to run the extension.
+
+Bugs, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -1,6 +1,6 @@
 {
   "name": "not-a-vibe-coder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Learn what your agent just built: short lessons, quizzes and a summary for your boss.",
   "main": "./extension/extension.cjs",
   "directories": {
@@ -25,7 +25,7 @@
     "@anthropic-ai/sdk": "^1.20.0"
   },
   "displayName": "Not a Vibe Coder",
-  "publisher": "local-dev",
+  "publisher": "NotaVibeCoder",
   "engines": {
     "vscode": "^1.90.0",
     "node": ">=20"
